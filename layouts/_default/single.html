@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="rapport">
+  {{ with .Params.cover }}<img class="cover" src="{{ . | relURL }}" alt="">{{ end }}
+
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="ingress">{{ . }}</p>{{ end }}
+
+  {{ if or .Params.typ .Params.plats .Params.arter (eq .Section "posts") }}
+  <dl class="fakta">
+    {{ with .Params.typ }}<dt>Typ</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.plats }}<dt>Plats</dt><dd>{{ . }}</dd>{{ end }}
+    {{ if eq .Section "posts" }}<dt>Datum</dt><dd>{{ .Date | time.Format ":date_long" }}</dd>{{ end }}
+    {{ with .Params.arter }}<dt>Arter</dt><dd>{{ . }}</dd>{{ end }}
+  </dl>
+  {{ end }}
+
+  <div class="innehall">{{ .Content }}</div>
+
+  {{ with .Params.lardomar }}
+  <div class="slutsats">
+    <h2>Lärdomar</h2>
+    <p>{{ . }}</p>
+  </div>
+  {{ end }}
+
+  {{ with .GetTerms "etiketter" }}
+  <p class="etiketter">
+    {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </p>
+  {{ end }}
+</article>
+{{ end }}

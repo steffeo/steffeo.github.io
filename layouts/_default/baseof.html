@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+      <p class="tagline">{{ site.Params.description }}</p>
+      <nav>
+        <a href="{{ "/" | relURL }}">Start</a>
+        <a href="{{ "/etiketter/" | relURL }}">Ämnen</a>
+        <a href="{{ "/om/" | relURL }}">Om</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">{{ site.Title }} · {{ now.Year }}</div>
+  </footer>
+</body>
+</html>

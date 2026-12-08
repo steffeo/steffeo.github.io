@@ -1,0 +1,79 @@
+:root {
+  --hav: #0b3c5d;
+  --vag: #1b998b;
+  --tang: #3a7d44;
+  --sand: #f4f1ea;
+  --skum: #e8f4f2;
+  --text: #22313f;
+  --dov: #5b6b7a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--text);
+  background: #fbfaf7;
+  line-height: 1.7;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Sidhuvud */
+.site-header { background: var(--hav); color: #fff; padding: 2.5rem 0 1.5rem; margin-bottom: 2.5rem; }
+.logo { color: #fff; text-decoration: none; font-size: 2.2rem; letter-spacing: .02em; }
+.tagline { margin: .2rem 0 1rem; color: #cfe3ea; font-style: italic; }
+.site-header nav a {
+  color: #fff; text-decoration: none; margin-right: 1.25rem;
+  font-family: system-ui, sans-serif; font-size: .95rem;
+  border-bottom: 2px solid transparent;
+}
+.site-header nav a:hover { border-color: var(--vag); }
+
+/* Förstasidans kort */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.75rem; }
+.card {
+  display: block; background: #fff; border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: inherit;
+  box-shadow: 0 1px 3px rgba(11, 60, 93, .12);
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(11, 60, 93, .18); }
+.card-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.card-img--empty { background: linear-gradient(135deg, var(--vag), var(--hav)); }
+.card-body { padding: 1rem 1.25rem 1.25rem; }
+.card-meta { margin: 0; font-family: system-ui, sans-serif; font-size: .8rem; color: var(--vag); text-transform: uppercase; letter-spacing: .05em; }
+.card h2 { margin: .3rem 0 .5rem; font-size: 1.3rem; color: var(--hav); line-height: 1.3; }
+.card-body p:last-child { margin: 0; color: var(--dov); font-size: .95rem; }
+
+/* Rapportinlägg */
+.rapport { max-width: 760px; margin: 0 auto; }
+.rapport .cover { width: 100%; border-radius: 10px; margin-bottom: 1.5rem; }
+.rapport h1 { color: var(--hav); font-size: 2.2rem; line-height: 1.2; margin: 0 0 1rem; }
+.ingress { font-size: 1.2rem; color: #33475b; border-left: 4px solid var(--vag); padding: .2em 0 .2em 1em; margin: 0 0 1.75rem; }
+.fakta {
+  background: var(--sand); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 2rem;
+  display: grid; grid-template-columns: max-content 1fr; gap: .35em 1.25em;
+  font-family: system-ui, sans-serif; font-size: .95rem;
+}
+.fakta dt { font-weight: 600; color: var(--hav); }
+.fakta dd { margin: 0; }
+.innehall h2 { color: var(--hav); font-size: 1.4rem; border-bottom: 2px solid var(--sand); padding-bottom: .25em; margin-top: 2.2rem; }
+.innehall img { max-width: 100%; height: auto; border-radius: 6px; }
+.innehall a { color: var(--vag); }
+.slutsats { background: var(--skum); border-radius: 8px; padding: 1rem 1.25rem; margin-top: 2.5rem; }
+.slutsats h2 { margin-top: 0; color: var(--tang); font-size: 1.3rem; }
+.etiketter { margin-top: 2rem; }
+.etiketter a, .terms a {
+  display: inline-block; margin: 0 .4rem .4rem 0; padding: .2rem .7rem;
+  background: var(--sand); border-radius: 999px; color: var(--hav);
+  text-decoration: none; font-family: system-ui, sans-serif; font-size: .85rem;
+}
+
+/* Listsidor */
+.page-title { color: var(--hav); }
+.terms { list-style: none; padding: 0; }
+.terms span { color: var(--dov); font-size: .85rem; }
+
+.site-footer { margin-top: 4rem; padding: 2rem 0; color: var(--dov); font-family: system-ui, sans-serif; font-size: .85rem; border-top: 1px solid var(--sand); }

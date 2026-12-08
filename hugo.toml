@@ -1,0 +1,13 @@
+baseURL = "https://greenmargins.github.io/"
+languageCode = "sv"
+defaultContentLanguage = "sv"
+title = "Green Margins"
+
+[params]
+  description = "Notes from the edges – water, plants and life"
+
+[taxonomies]
+  etikett = "etiketter"
+
+[markup.goldmark.renderer]
+  unsafe = true

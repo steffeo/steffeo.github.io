@@ -1,0 +1,62 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: posts
+    label: Inlägg
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, typ]
+    fields:
+      - name: title
+        label: Titel
+        type: string
+      - name: date
+        label: Datum
+        type: date
+      - name: description
+        label: Ingress
+        type: text
+      - name: cover
+        label: Omslagsbild (visas på förstasidan)
+        type: image
+      - name: typ
+        label: Typ
+        type: select
+        options:
+          values: [Resa, Konferens, Forskning, Odling, Akvarium, Projekt, Uppdrag]
+      - name: plats
+        label: Plats
+        type: string
+      - name: arter
+        label: Arter
+        type: string
+      - name: etiketter
+        label: Etiketter
+        type: string
+        list: true
+      - name: lardomar
+        label: Lärdomar
+        type: text
+      - name: draft
+        label: Utkast (bocka ur för att publicera)
+        type: boolean
+        default: true
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: om
+    label: Om-sidan
+    type: file
+    path: content/om.md
+    fields:
+      - name: title
+        label: Titel
+        type: string
+      - name: body
+        label: Text
+        type: rich-text

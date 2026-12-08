@@ -1,0 +1,12 @@
+<a class="card" href="{{ .RelPermalink }}">
+  {{ with .Params.cover }}
+    <img class="card-img" src="{{ . | relURL }}" alt="" loading="lazy">
+  {{ else }}
+    <div class="card-img card-img--empty"></div>
+  {{ end }}
+  <div class="card-body">
+    <p class="card-meta">{{ with .Params.typ }}{{ . }} · {{ end }}{{ .Date | time.Format ":date_long" }}</p>
+    <h2>{{ .Title }}</h2>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </div>
+</a>

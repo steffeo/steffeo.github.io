@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="grid">
+  {{ range where site.RegularPages "Section" "posts" }}
+    {{ partial "card.html" . }}
+  {{ end }}
+</section>
+{{ end }}
