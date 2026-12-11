@@ -1,10 +1,24 @@
-baseURL = "https://greenmargins.github.io/"
+baseURL = "https://steffeo.github.io/"
 languageCode = "sv"
 defaultContentLanguage = "sv"
 title = "Green Margins"
 
 [params]
   description = "Notes from the edges – water, plants and life"
+
+# Länkar till dina konton. Klistra in adressen mellan citattecknen.
+# En tom rad ("") visas inte på bloggen.
+[[params.social]]
+  name = "Instagram"
+  url = ""
+
+[[params.social]]
+  name = "LinkedIn"
+  url = ""
+
+[[params.social]]
+  name = "Mastodon"
+  url = ""
 
 [taxonomies]
   etikett = "etiketter"
