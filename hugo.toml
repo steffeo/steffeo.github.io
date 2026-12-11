@@ -10,7 +10,7 @@ title = "Green Margins"
 # En tom rad ("") visas inte på bloggen.
 [[params.social]]
   name = "Instagram"
-  url = ""
+  url = "https://www.instagram.com/steffeo"
 
 [[params.social]]
   name = "LinkedIn"
