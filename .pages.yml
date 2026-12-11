@@ -60,3 +60,17 @@ content:
       - name: body
         label: Text
         type: rich-text
+
+
+  - name: instagram
+    label: Instagram-bilder
+    type: file
+    path: data/instagram.yml
+    list: true
+    fields:
+      - name: bild
+        label: Bild
+        type: image
+      - name: lank
+        label: Länk till inlägget på Instagram (valfritt)
+        type: string
