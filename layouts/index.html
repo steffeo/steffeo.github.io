@@ -4,4 +4,34 @@
     {{ partial "card.html" . }}
   {{ end }}
 </section>
+
+{{- $bilder := site.Data.instagram }}
+{{- if $bilder }}
+{{- $konto := "" }}
+{{- range site.Params.social }}{{ if eq .name "Instagram" }}{{ $konto = .url }}{{ end }}{{ end }}
+<section class="insta">
+  <h2>Från Instagram</h2>
+  <div class="insta-grid">
+    {{- range $b := first 6 $bilder }}
+    {{- if $b.bild }}
+    <a href="{{ $b.lank | default $konto }}" target="_blank" rel="noopener">
+      <img src="{{ $b.bild | relURL }}" alt="" loading="lazy">
+    </a>
+    {{- end }}
+    {{- end }}
+  </div>
+  {{- with $konto }}
+  <a class="insta-folj" href="{{ . }}" target="_blank" rel="me noopener">Följ på Instagram</a>
+  {{- end }}
+</section>
+<style>
+  .insta { margin-top: 3.5rem; }
+  .insta h2 { color: var(--hav); font-size: 1.4rem; margin: 0 0 1rem; }
+  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; }
+  .insta-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 6px; transition: opacity .15s; }
+  .insta-grid a:hover img { opacity: .85; }
+  .insta-folj { display: inline-block; margin-top: 1rem; padding: .45rem 1rem; border-radius: 999px; background: var(--hav); color: #fff; text-decoration: none; font-family: system-ui, sans-serif; font-size: .9rem; }
+  @media (max-width: 700px) { .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+{{- end }}
 {{ end }}
