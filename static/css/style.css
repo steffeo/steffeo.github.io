@@ -77,3 +77,8 @@ body {
 .terms span { color: var(--dov); font-size: .85rem; }
 
 .site-footer { margin-top: 4rem; padding: 2rem 0; color: var(--dov); font-family: system-ui, sans-serif; font-size: .85rem; border-top: 1px solid var(--sand); }
+
+/* Sidfot med länkar */
+.footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.social a { color: var(--dov); text-decoration: none; margin-left: 1rem; }
+.social a:hover { color: var(--vag); }
